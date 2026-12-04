@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Buddy's Garage{% endblock %}
+{% block page_heading %}Dashboard Overview{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+  <div><h1 class="page-title">Good to see you, {{current_user.username|title}}</h1><p class="page-subtitle">Here's what's happening in your workshop today.</p></div>
+  <a class="btn btn-primary" href="{{url_for('new_invoice')}}">＋ Create new invoice</a>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-xl-3"><div class="metric-card"><div class="card-body"><div class="metric-icon">♙</div><div class="metric-label">TOTAL CUSTOMERS</div><div class="metric">{{customer_count}}</div><div class="metric-note">Registered customer records</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="metric-card"><div class="card-body"><div class="metric-icon">▣</div><div class="metric-label">REGISTERED VEHICLES</div><div class="metric">{{vehicle_count}}</div><div class="metric-note">Vehicles in your workshop database</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="metric-card"><div class="card-body"><div class="metric-icon">▤</div><div class="metric-label">TOTAL INVOICES</div><div class="metric">{{invoice_count}}</div><div class="metric-note">Invoices generated to date</div></div></div></div>
+  <div class="col-6 col-xl-3"><div class="metric-card"><div class="card-body"><div class="metric-icon">₹</div><div class="metric-label">TODAY'S BILLING</div><div class="metric">₹{{'%.2f'|format(today_sales)}}</div><div class="metric-note">Total invoice value created today</div></div></div></div>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-lg-8">
+    <div class="card h-100"><div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3"><div><h5 class="mb-1">Quick actions</h5><div class="text-secondary small">Common tasks for your daily operations</div></div><span class="badge text-bg-light">SHORTCUTS</span></div>
+      <div class="row g-2">
+        <div class="col-6 col-md-3"><a class="quick-action" href="{{url_for('new_invoice')}}"><span>＋</span><strong>New invoice</strong><small>Create customer bill</small></a></div>
+        <div class="col-6 col-md-3"><a class="quick-action" href="{{url_for('jobs')}}"><span>⚙</span><strong>Job cards</strong><small>Track repair work</small></a></div>
+        <div class="col-6 col-md-3"><a class="quick-action" href="{{url_for('inventory')}}"><span>▦</span><strong>Inventory</strong><small>Manage spare parts</small></a></div>
+        <div class="col-6 col-md-3"><a class="quick-action" href="{{url_for('customers')}}"><span>♙</span><strong>Customers</strong><small>View customer list</small></a></div>
+      </div>
+    </div></div>
+  </div>
+  <div class="col-lg-4">
+    <div class="card h-100"><div class="card-body">
+      <h5 class="mb-1">Workshop tools</h5><div class="text-secondary small mb-3">Manage your business resources</div>
+      <a class="tool-link" href="{{url_for('purchases')}}">Record a stock purchase <span>→</span></a>
+      <a class="tool-link" href="{{url_for('expenses')}}">Add business expense <span>→</span></a>
+      <a class="tool-link" href="{{url_for('reports')}}">Open reports & backup <span>→</span></a>
+      <a class="tool-link" href="{{url_for('services')}}">Manage service catalogue <span>→</span></a>
+    </div></div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-body p-0">
+    <div class="d-flex justify-content-between align-items-center p-3 px-4"><div><h5 class="mb-1">Recent invoices</h5><div class="text-secondary small">Latest billing activity</div></div><a class="btn btn-sm btn-outline-primary" href="{{url_for('invoices')}}">View all invoices</a></div>
+    <div class="table-responsive"><table class="table"><thead><tr><th>Invoice number</th><th>Customer</th><th>Vehicle</th><th>Invoice amount</th><th>Payment status</th></tr></thead><tbody>
+    {% for i in invoices %}<tr><td><a href="{{url_for('invoice_detail',invoice_id=i.id)}}">{{i.invoice_no}}</a></td><td>{{i.customer.name}}</td><td>{{i.vehicle.registration}}</td><td class="fw-bold">₹{{'%.2f'|format(i.total)}}</td><td><span class="badge {% if i.status == 'Paid' %}text-bg-success{% elif i.status == 'Partial' %}text-bg-warning{% else %}text-bg-danger{% endif %}">{{i.status}}</span></td></tr>
+    {% else %}<tr><td colspan="5" class="text-center text-secondary py-4">No invoices yet. Create your first invoice to get started.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+</div>
+{% endblock %}

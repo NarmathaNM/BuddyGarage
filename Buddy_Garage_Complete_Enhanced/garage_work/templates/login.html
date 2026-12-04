@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Sign in | Buddy's Garage{% endblock %}
+{% block auth_content %}
+<div class="card"><div class="card-body">
+  <div class="text-center mb-4"><div class="brand-mark mx-auto mb-3" style="color:#fff">B</div><div class="eyebrow">WORKSHOP MANAGEMENT SUITE</div><h2 class="mt-2 mb-1">Welcome back</h2><p class="text-secondary small mb-0">Sign in to continue to your garage workspace.</p></div>
+  <form method="post">
+    <label class="form-label" for="username">Username</label><input id="username" class="form-control mb-3" name="username" autocomplete="username" placeholder="Enter your username" required autofocus>
+    <label class="form-label" for="password">Password</label><input id="password" class="form-control mb-4" type="password" name="password" autocomplete="current-password" placeholder="Enter your password" required>
+    <button class="btn btn-primary w-100 py-2">Sign in to dashboard</button>
+  </form>
+  <p class="text-center text-secondary mt-4 mb-0" style="font-size:10px">Secure access for authorised workshop staff</p>
+</div></div>
+{% endblock %}
